@@ -4,7 +4,7 @@ import { LiquidGlass } from '@ybouane/liquidglass'
 import { FiFileText, FiGithub, FiLinkedin, FiMail, FiSun, FiMoon } from 'react-icons/fi'
 
 const RESUME_URL =
-  'https://drive.google.com/file/d/1Vaz0Jf4BVvxWXvD6i5gcsm_99ehaZO_s/view?usp=sharing'
+  'https://drive.google.com/file/d/1wtExcvr6XurNOxyNZ2V_7-7bb7iicPnK/view?usp=sharing'
 
 const LINKS = [
   { label: 'GitHub', href: 'https://github.com/ayushsoni30', Icon: FiGithub },
@@ -42,7 +42,7 @@ const getStoredTheme = () => {
   }
 }
 
-
+s
 function DockItem({
   mouseX,
   children,
