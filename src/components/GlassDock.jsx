@@ -42,7 +42,6 @@ const getStoredTheme = () => {
   }
 }
 
-s
 function DockItem({
   mouseX,
   children,
