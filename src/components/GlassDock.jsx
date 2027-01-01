@@ -133,7 +133,26 @@ function DockItem({
   )
 }
 
-export default function GlassDock({ rootRef }) {
+function FlashlightIcon({ className = '' }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M18 6c0 2-2 2-2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4V2h12z" />
+      <line x1="6" y1="6" x2="18" y2="6" />
+      <line x1="12" y1="12" x2="12" y2="12.01" />
+    </svg>
+  )
+}
+
+export default function GlassDock({ rootRef, flashlightOn = true, onToggleFlashlight }) {
   const glassRef = useRef(null)
   const mouseX = useMotionValue(Infinity)
   const [theme, setTheme] = useState(getStoredTheme)
@@ -227,6 +246,28 @@ export default function GlassDock({ rootRef }) {
       ))}
 
       <span className="relative z-[2] h-6 w-px bg-white/20 my-auto mx-1 sm:mx-2 shrink-0 select-none" />
+
+      {onToggleFlashlight && (
+        <DockItem
+          mouseX={mouseX}
+          onClick={onToggleFlashlight}
+          whileTap={{ scale: 1.2 }}
+          tooltip={flashlightOn ? 'Flashlight On' : 'Flashlight Off'}
+          ariaLabel={flashlightOn ? 'Disable flashlight mode' : 'Enable flashlight mode'}
+          className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full transition-colors duration-150 cursor-pointer shrink-0 ${
+            flashlightOn
+              ? 'text-[#FF6900]'
+              : 'text-neutral-300 hover:text-[#FF6900]'
+          }`}
+        >
+          <span className="relative flex items-center justify-center">
+            <FlashlightIcon className="text-lg sm:text-xl w-5 h-5" />
+            {flashlightOn && (
+              <span className="absolute -bottom-1.5 w-1 h-1 rounded-full bg-[#FF6900]" />
+            )}
+          </span>
+        </DockItem>
+      )}
 
       <DockItem
         mouseX={mouseX}

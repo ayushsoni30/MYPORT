@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { FiArrowUpRight } from 'react-icons/fi'
+import FlashlightOverlay from './FlashlightOverlay'
 
 const CONTACT_POINTS = [
   {
@@ -24,10 +25,11 @@ const CONTACT_POINTS = [
   },
 ]
 
-export default function Contact() {
+export default function Contact({ flashlightOn = true }) {
   return (
-    <section id="contact" className="py-28 border-b border-line relative">
-      <div className="px-6 md:px-12 max-w-7xl mx-auto">
+    <section id="contact" className="py-28 border-b border-line relative overflow-hidden">
+      <FlashlightOverlay active={flashlightOn} variant="ambient" radius={360} />
+      <div className="px-6 md:px-12 max-w-7xl mx-auto relative z-10">
 
         {/* Big Editorial Question */}
         <div className="text-left mb-16">

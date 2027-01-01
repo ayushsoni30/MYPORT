@@ -108,6 +108,41 @@ cluster of grid cells around it illuminates individually:
 - Its host must be `position: relative` (or similar) so the absolutely-positioned
   canvas stays inside the section and below the content.
 
+## Flashlight Mode (`FlashlightOverlay`)
+
+Cursor-tracking illumination layer (`FlashlightOverlay.jsx`) persisted in
+`localStorage["flashlight"]` (defaults to `"true"` on landing), toggled via both
+the inline mono pill (`FLASHLIGHT: ON/OFF`) in the Hero eyebrow row and the
+flashlight button in `GlassDock`:
+
+- **Landing Page (`variant="hero"`, scoped to `Hero.jsx`)**: Casts a high-contrast
+  radial veil (`0.86` obsidian in dark mode / `0.58` roasted umber in light mode)
+  with a sharp feathered beam (`--fx`, `--fy`, `--fr` updated via
+  `requestAnimationFrame` lerp at `0.16`, `radius = 340px`), organic firelight
+  radius flicker, a warm white-gold → burnt-orange → ember-red core glow, and a
+  procedural `<canvas>` rising ember/fire-burn spark layer (`MAX_EMBERS = 75`).
+  Defaults to a balanced resting position (`42% 40%`) before first pointer movement
+  so the headline stays legible.
+- **Selected Work & Contact (`variant="ambient"`, scoped to `Projects.jsx` and
+  `Contact.jsx`)**: Adds a warm, high-contrast directional firelight sheen
+  (`radius = 360px`) without dimming text, preserving long-form readability.
+- Automatically adapts to Light (`#F5F1E8` roasted umber veil & deep ember tones)
+  and Dark (`#101010` obsidian veil & additive warm embers) themes via
+  `MutationObserver`, and disables flicker/sparks cleanly when
+  `prefers-reduced-motion: reduce` is enabled.
+
+## Editorial Skeleton Loader (`SkeletonLoader`)
+
+Initial loading gate (`PageSkeleton`, `SectionSkeleton`, `SkeletonBlock`) rendered
+inside `AnimatePresence` while `document.fonts.ready` and a brief minimum
+entrance window (`650ms`, or `120ms` under `prefers-reduced-motion`) settle:
+
+- Mirrors the exact layout proportions of `Hero`, `01 — ABOUT` (3-column
+  hairline grid), left `SectionIndicator` ticks, and bottom `GlassDock` pill.
+- Uses semantic surface/hairline tokens (`--surface`, `--surface-elevated`,
+  `--line`) with a horizontal `.skeleton-shimmer` sweep so both themes load
+  without visual flash or layout shift.
+
 ---
 
 # 2. Typography
@@ -204,19 +239,19 @@ The top navbar is removed. Two floating, fixed elements remain:
   - **macOS-style floating tooltips**: floating dark glass labels with downward caret appearing
     above each hovered item.
   - **Items**: permanent vivid orange filled Resume pill (`bg-[#FF6900] text-white`, `px-5 sm:px-6`), GitHub / LinkedIn / Email
-    icon buttons (hover transitions cleanly to `#FF6900` accent orange with zero white background fill), hairline divider, and animated sun/moon theme toggle.
+    icon buttons (hover transitions cleanly to `#FF6900` accent orange with zero white background fill), hairline divider, Flashlight Mode toggle (with active `#FF6900` indicator dot), and animated sun/moon theme toggle.
   - **Refraction & State**: theme switch refreshes the liquid-glass instance while `user-select`
     remains preserved.
 
 ## Hero
 
-High, whitespace-rich, left-aligned. Stack:
+High, whitespace-rich, left-aligned, with `GridGlow` and the `hero` variant of `FlashlightOverlay` behind/over the canvas. Stack:
 
 ``` text
-Mono label:   AYUSH SONI — FULL STACK DEVELOPER, LUCKNOW
-Display H1:   "I'm Ayush — I build full-stack web apps powered by AI."
-Mono role:    rotating role line (orange)
-Body:         one line of proof (what's live, with what stack)
+Top bar:      AYUSH SONI — AI SOFTWARE ENGINEER, LUCKNOW  ···  [FLASHLIGHT: ON/OFF]
+Display H1:   "I'm Ayush — I engineer AI software & GenAI systems."
+Mono role:    rotating role line (orange: AI SOFTWARE ENGINEER / GENAI DEVELOPER / LLM & AGENT SYSTEMS ENGINEER)
+Body:         one line of proof (LLM apps, RAG pipelines, AI agents, FastAPI & Node.js)
 CTA row:      See the work · View resume
 Meta row:     email / github / linkedin (hairline separated)
 ```
@@ -253,9 +288,11 @@ markers, no cards.
 
 ## Skills
 
-`05 — SKILLS`. A 3-column hairline grid of plain-text skill groups. Category
-title in display, items as orange-dot bullet lists. No icons, no "VERIFIED"
-labels, no per-skill chips.
+`05 — SKILLS`. A 4-column desktop (`2-col` tablet, `1-col` mobile) hairline grid
+of plain-text skill groups aligned with the resume Technical Skills section (AI &
+GenAI, Languages, Backend, Frontend, Database & Caching, Authentication &
+Security, DevOps & Cloud, Tools). Category title in display, items as
+orange-dot bullet lists. No icons, no "VERIFIED" labels, no per-skill chips.
 
 ## Milestones
 
@@ -295,7 +332,7 @@ Avoid: bouncy easing, parallax, spinning elements, background animation.
 # 6. Responsive Behavior
 
 - Fluid display type scales with the viewport.
-- Grids collapse: `3-col` → `1-col`.
+- Grids collapse: `4-col` / `3-col` → `2-col` → `1-col`.
 - Project rows stack; meta column aligns left on mobile.
 - SectionIndicator shrinks to edge ticks (labels hidden) on small screens.
 - GlassDock retains its black glass aesthetic with responsive padding (`px-4 sm:px-6`);

@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { FiArrowUpRight, FiGithub } from 'react-icons/fi'
+import FlashlightOverlay from './FlashlightOverlay'
 
 const PROJECTS = [
   {
@@ -55,10 +56,11 @@ const MEASUREMENTS = [
   { label: 'REST endpoint response time', value: '48ms' },
 ]
 
-export default function Projects() {
+export default function Projects({ flashlightOn = true }) {
   return (
-    <section id="projects" className="py-24 border-b border-line relative">
-      <div className="px-6 md:px-12 max-w-7xl mx-auto">
+    <section id="projects" className="py-24 border-b border-line relative overflow-hidden">
+      <FlashlightOverlay active={flashlightOn} variant="ambient" radius={360} />
+      <div className="px-6 md:px-12 max-w-7xl mx-auto relative z-10">
 
         {/* Section Header */}
         <div className="mb-16 text-left">

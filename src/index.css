@@ -196,3 +196,42 @@ body {
   text-wrap: balance;
   color: var(--ink);
 }
+
+/* Editorial Skeleton Shimmer */
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--surface-elevated) 45%,
+    var(--line) 50%,
+    var(--surface-elevated) 55%,
+    transparent 100%
+  );
+  opacity: 0.75;
+  animation: skeleton-sweep 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes skeleton-sweep {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer::after {
+    animation: none;
+    transform: translateX(0);
+    opacity: 0.3;
+  }
+}
